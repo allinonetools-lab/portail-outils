@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AllInOneTools — 100+ Outils Web Gratuits & Rapides</title>
+<meta name="description" content="AllInOneTools : plus de 100 outils en ligne gratuits, rapides et sans inscription. Texte, développeur, images, calculatrices et bien plus.">
+<meta name="keywords" content="outils en ligne, outils gratuits, compteur de mots, formateur json, compresseur image, générateur mot de passe">
+<meta name="theme-color" content="#059669">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧰</text></svg>">
+
+<!-- ===== Tailwind CSS (CDN) ===== -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+        colors: { brand: { 50:'#ecfdf5',100:'#d1fae5',200:'#a7f3d0',300:'#6ee7b7',400:'#34d399',500:'#10b981',600:'#059669',700:'#047857',800:'#065f46',900:'#064e3b' } },
+        keyframes: {
+          fadeUp: { '0%': { opacity:'0', transform:'translateY(12px)' }, '100%': { opacity:'1', transform:'translateY(0)' } },
+          floaty: { '0%,100%': { transform:'translateY(0)' }, '50%': { transform:'translateY(-10px)' } }
+        },
+        animation: { fadeUp:'fadeUp .45s ease both', floaty:'floaty 6s ease-in-out infinite' }
+      }
+    }
+  }
+</script>
+
+<!-- ===== FontAwesome ===== -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<!-- Anti-flash : applique le thème avant le rendu -->
+<script>
+  (function () {
+    var saved = localStorage.getItem('aiot-theme');
+    var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    if (saved === 'dark' || (!saved && prefersDark)) document.documentElement.classList.add('dark');
+  })();
+</script>
+
+<style>
+  body { font-family: 'Inter', system-ui, sans-serif; }
+  ::selection { background: #10b981; color: #fff; }
+  .grid-bg {
+    background-image:
+      linear-gradient(to right, rgba(100,116,139,.10) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(100,116,139,.10) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+  }
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 9999px; border: 3px solid transparent; background-clip: content-box; }
+  .dark ::-webkit-scrollbar-thumb { background: #475569; background-clip: content-box; }
+  mark { background: #fde68a; color: inherit; border-radius: 3px; padding: 0 2px; }
+  .dark mark { background: #92400e; color: #fff; }
+</style>
+</head>
+
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-200 antialiased transition-colors duration-300">
+
+<!-- ============================= HEADER ============================= -->
+<header class="sticky top-0 z-50 border-b border-slate-200/80 dark:border-slate-800 bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-[72px] gap-4">
+
+      <!-- Logo + slogan -->
+      <a href="#" class="flex items-center gap-3 shrink-0 group">
+        <span class="grid place-items-center w-11 h-11 rounded-xl bg-gradient-to-br from-brand-500 to-teal-600 text-white text-lg shadow-lg shadow-brand-500/30 group-hover:scale-105 transition-transform">
+          <i class="fa-solid fa-toolbox"></i>
+        </span>
+        <span class="leading-tight">
+          <span class="block text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+            AllInOne<span class="text-brand-600 dark:text-brand-400">Tools</span>
+          </span>
+          <span class="hidden sm:block text-[11px] font-medium text-slate-500 dark:text-slate-400">
+            100+ Outils Web Gratuits &amp; Rapides
+          </span>
+        </span>
+      </a>
+
+      <!-- Navigation -->
+      <nav class="hidden lg:flex items-center gap-1 text-sm font-semibold">
+        <a href="#outils" class="px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition">Outils</a>
+        <a href="#categories" class="px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition">Catégories</a>
+        <a href="#apropos" class="px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition">À propos</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <span class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-brand-50 text-brand-700 dark:bg-brand-500/10 dark:text-brand-400 border border-brand-200 dark:border-brand-500/20">
+          <i class="fa-solid fa-bolt"></i> 100 % Gratuit
+        </span>
+
+        <!-- ===== BOUTON MODE SOMBRE / MODE CLAIR ===== -->
+        <button id="themeToggle" type="button" aria-label="Basculer le mode sombre"
+          class="relative inline-flex items-center gap-2 h-11 px-3 sm:px-4 rounded-xl font-semibold text-sm border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 shadow-sm transition active:scale-95">
+          <i class="fa-solid fa-moon text-indigo-500 dark:hidden"></i>
+          <i class="fa-solid fa-sun text-amber-400 hidden dark:inline"></i>
+          <span id="themeLabel" class="hidden sm:inline">Mode Sombre</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============================= HERO + RECHERCHE ============================= -->
+<section class="relative overflow-hidden">
+  <div class="absolute inset-0 grid-bg pointer-events-none"></div>
+  <div class="absolute -top-24 -left-24 w-96 h-96 bg-brand-400/20 rounded-full blur-3xl animate-floaty pointer-events-none"></div>
+  <div class="absolute -top-16 right-0 w-96 h-96 bg-sky-400/20 rounded-full blur-3xl animate-floaty pointer-events-none" style="animation-delay:-3s"></div>
+
+  <div class="relative max-w-4xl mx-auto px-4 sm:px-6 pt-16 pb-10 text-center">
+    <span class="inline-flex items-center gap-2 px-4 py-1.5 mb-6 rounded-full text-xs font-bold uppercase tracking-wider bg-white/70 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 backdrop-blur">
+      <span class="relative flex h-2 w-2">
+        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-400 opacity-75"></span>
+        <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-500"></span>
+      </span>
+      Sans inscription • Sans limite • 100 % en ligne
+    </span>
+
+    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.1]">
+      Tous vos outils du web,<br>
+      <span class="bg-gradient-to-r from-brand-500 via-teal-500 to-sky-500 bg-clip-text text-transparent">réunis en un seul endroit.</span>
+    </h1>
+
+    <p class="mt-5 text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
+      Convertissez, calculez, formatez, compressez… Plus de <strong class="text-slate-900 dark:text-white">100 outils gratuits</strong>
+      directement dans votre navigateur. Aucune donnée envoyée sur un serveur.
+    </p>
+
+    <!-- ===== BARRE DE RECHERCHE (filtrage temps réel) ===== -->
+    <div class="mt-9 max-w-2xl mx-auto">
+      <div class="relative group">
+        <i class="fa-solid fa-magnifying-glass absolute left-5 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-brand-500 transition"></i>
+        <input id="searchInput" type="search" autocomplete="off" placeholder="Rechercher un outil (ex : JSON, image, mot de passe…)"
+          class="w-full h-16 pl-14 pr-28 rounded-2xl text-base sm:text-lg bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 shadow-xl shadow-slate-900/5 placeholder:text-slate-400 focus:outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15 transition">
+        <button id="clearSearch" type="button" aria-label="Effacer la recherche"
+          class="hidden absolute right-16 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <kbd class="hidden sm:grid place-items-center absolute right-5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg text-xs font-bold text-slate-500 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">/</kbd>
+      </div>
+
+      <!-- Suggestions rapides -->
+      <div class="mt-4 flex flex-wrap items-center justify-center gap-2 text-xs">
+        <span class="text-slate-400 font-medium">Populaire :</span>
+        <button class="suggestion px-3 py-1.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-500 hover:text-brand-600 font-medium transition">JSON</button>
+        <button class="suggestion px-3 py-1.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-500 hover:text-brand-600 font-medium transition">Mot de passe</button>
+        <button class="suggestion px-3 py-1.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-500 hover:text-brand-600 font-medium transition">WebP</button>
+        <button class="suggestion px-3 py-1.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-500 hover:text-brand-600 font-medium transition">Pourcentage</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================= -->
+<!-- ============ EMPLACEMENT PUBLICITAIRE ADSTERRA #1 =============== -->
+<!-- ======= (sous la barre de recherche) — collez ici le code ======= -->
+<!-- ================================================================= -->
+<section class="max-w-5xl mx-auto px-4 sm:px-6 my-6">
+  <div id="adsterra-top" class="relative rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-white/60 dark:bg-slate-900/60 backdrop-blur p-4 min-h-[110px] grid place-items-center text-center">
+    <span class="absolute -top-2.5 left-4 px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest rounded bg-slate-200 dark:bg-slate-800 text-slate-500">Publicité</span>
+    <!--
+      ================= ADSTERRA — BANNIÈRE HAUTE (728x90 / Responsive) =================
+      Remplacez tout ce commentaire par votre script Adsterra, par exemple :
+
+      <script type="text/javascript">
+        atOptions = { 'key':'VOTRE_CLE_ADSTERRA', 'format':'iframe', 'height':90, 'width':728, 'params':{} };
+      <\/script>
+      <script type="text/javascript" src="//www.highperformanceformat.com/VOTRE_CLE_ADSTERRA/invoke.js"><\/script>
+      ==================================================================================
+    -->
+    <p class="text-sm text-slate-400 font-medium"><i class="fa-solid fa-rectangle-ad mr-2"></i>Emplacement Adsterra #1 — Bannière 728×90</p>
+  </div>
+</section>
+
+<!-- ============================= FILTRES CATÉGORIES ============================= -->
+<section id="categories" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+  <div id="filterBar" class="flex flex-wrap items-center justify-center gap-2.5"></div>
+</section>
+
+<!-- ============================= GRILLE D'OUTILS ============================= -->
+<main id="outils" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+
+  <div class="flex items-end justify-between gap-4 mb-6">
+    <div>
+      <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white">Nos outils</h2>
+      <p id="resultCount" class="text-sm text-slate-500 dark:text-slate-400 mt-1">6 outils disponibles</p>
+    </div>
+    <div class="hidden sm:flex items-center gap-2 text-xs font-semibold text-slate-500">
+      <i class="fa-solid fa-shield-halved text-brand-500"></i> Traitement 100 % local
+    </div>
+  </div>
+
+  <!-- Grille générée dynamiquement -->
+  <div id="toolsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+  <!-- Aucun résultat -->
+  <div id="emptyState" class="hidden py-20 text-center">
+    <div class="mx-auto w-20 h-20 grid place-items-center rounded-2xl bg-slate-100 dark:bg-slate-900 text-3xl text-slate-400 mb-5">
+      <i class="fa-solid fa-magnifying-glass-minus"></i>
+    </div>
+    <h3 class="text-xl font-bold text-slate-900 dark:text-white">Aucun outil trouvé</h3>
+    <p class="text-slate-500 mt-2">Essayez un autre mot-clé ou changez de catégorie.</p>
+    <button id="resetFilters" class="mt-6 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold shadow-lg shadow-brand-600/25 transition">
+      <i class="fa-solid fa-rotate-left"></i> Réinitialiser les filtres
+    </button>
+  </div>
+
+  <!-- Bandeau "bientôt" -->
+  <div class="mt-12 rounded-3xl p-8 sm:p-10 bg-gradient-to-br from-slate-900 to-slate-800 dark:from-slate-900 dark:to-black text-white text-center relative overflow-hidden">
+    <div class="absolute -right-10 -bottom-10 w-56 h-56 bg-brand-500/20 rounded-full blur-3xl"></div>
+    <div class="relative">
+      <p class="text-4xl font-extrabold"><span id="counterTotal">94</span> outils supplémentaires</p>
+      <p class="text-slate-300 mt-2 max-w-xl mx-auto">arrivent très bientôt : convertisseurs, générateurs, éditeurs, encodeurs, calculatrices financières et bien plus encore.</p>
+      <div class="mt-6 flex flex-wrap justify-center gap-2 text-xs font-semibold">
+        <span class="px-3 py-1.5 rounded-full bg-white/10 border border-white/15">Base64</span>
+        <span class="px-3 py-1.5 rounded-full bg-white/10 border border-white/15">QR Code</span>
+        <span class="px-3 py-1.5 rounded-full bg-white/10 border border-white/15">PDF</span>
+        <span class="px-3 py-1.5 rounded-full bg-white/10 border border-white/15">Markdown</span>
+        <span class="px-3 py-1.5 rounded-full bg-white/10 border border-white/15">Couleurs HEX</span>
+        <span class="px-3 py-1.5 rounded-full bg-white/10 border border-white/15">IMC</span>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ============================= À PROPOS ============================= -->
+<section id="apropos" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+  <div class="grid sm:grid-cols-3 gap-5">
+    <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+      <i class="fa-solid fa-gauge-high text-2xl text-brand-500"></i>
+      <h3 class="mt-3 font-bold text-slate-900 dark:text-white">Ultra rapide</h3>
+      <p class="text-sm text-slate-500 mt-1">Tous les outils s'exécutent dans votre navigateur, sans temps d'attente serveur.</p>
+    </div>
+    <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+      <i class="fa-solid fa-lock text-2xl text-sky-500"></i>
+      <h3 class="mt-3 font-bold text-slate-900 dark:text-white">Confidentiel</h3>
+      <p class="text-sm text-slate-500 mt-1">Vos fichiers et vos textes ne quittent jamais votre appareil.</p>
+    </div>
+    <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+      <i class="fa-solid fa-gift text-2xl text-amber-500"></i>
+      <h3 class="mt-3 font-bold text-slate-900 dark:text-white">Gratuit à vie</h3>
+      <p class="text-sm text-slate-500 mt-1">Pas de compte, pas d'abonnement, pas de filigrane. Jamais.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================= -->
+<!-- ============ EMPLACEMENT PUBLICITAIRE ADSTERRA #2 =============== -->
+<!-- ============== (juste avant le footer) ========================== -->
+<!-- ================================================================= -->
+<section class="max-w-5xl mx-auto px-4 sm:px-6 mb-12">
+  <div id="adsterra-bottom" class="relative rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-white/60 dark:bg-slate-900/60 backdrop-blur p-4 min-h-[260px] grid place-items-center text-center">
+    <span class="absolute -top-2.5 left-4 px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest rounded bg-slate-200 dark:bg-slate-800 text-slate-500">Publicité</span>
+    <!--
+      ================= ADSTERRA — PAVÉ BAS (300x250 / Native Banner) =================
+      Remplacez tout ce commentaire par votre code Adsterra, par exemple :
+
+      <script async="async" data-cfasync="false" src="//pl00000000.profitablecpmrate.com/VOTRE_ID/invoke.js"><\/script>
+      <div id="container-VOTRE_ID"></div>
+      =================================================================================
+    -->
+    <p class="text-sm text-slate-400 font-medium"><i class="fa-solid fa-rectangle-ad mr-2"></i>Emplacement Adsterra #2 — Pavé 300×250 / Native</p>
+  </div>
+</section>
+
+<!-- ============================= FOOTER ============================= -->
+<footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="grid gap-10 md:grid-cols-4">
+      <div class="md:col-span-2">
+        <div class="flex items-center gap-3">
+          <span class="grid place-items-center w-10 h-10 rounded-xl bg-gradient-to-br from-brand-500 to-teal-600 text-white shadow-lg shadow-brand-500/25"><i class="fa-solid fa-toolbox"></i></span>
+          <span class="text-xl font-extrabold text-slate-900 dark:text-white">AllInOne<span class="text-brand-600 dark:text-brand-400">Tools</span></span>
+        </div>
+        <p class="mt-4 text-sm text-slate-500 max-w-sm">100+ outils web gratuits &amp; rapides pour les développeurs, créateurs de contenu, étudiants et curieux. Aucune installation requise.</p>
+        <div class="flex gap-3 mt-5">
+          <a href="#" aria-label="Twitter" class="w-10 h-10 grid place-items-center rounded-xl border border-slate-200 dark:border-slate-800 text-slate-500 hover:text-white hover:bg-brand-600 hover:border-brand-600 transition"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" aria-label="Facebook" class="w-10 h-10 grid place-items-center rounded-xl border border-slate-200 dark:border-slate-800 text-slate-500 hover:text-white hover:bg-brand-600 hover:border-brand-600 transition"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" aria-label="GitHub" class="w-10 h-10 grid place-items-center rounded-xl border border-slate-200 dark:border-slate-800 text-slate-500 hover:text-white hover:bg-brand-600 hover:border-brand-600 transition"><i class="fa-brands fa-github"></i></a>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="font-bold text-slate-900 dark:text-white mb-4 text-sm uppercase tracking-wide">Outils populaires</h4>
+        <ul class="space-y-2.5 text-sm text-slate-500">
+          <li><a href="outils/01-compteur-mots.html" class="hover:text-brand-600 transition">Compteur de mots</a></li>
+          <li><a href="outils/03-formateur-json.html" class="hover:text-brand-600 transition">Formateur JSON</a></li>
+          <li><a href="outils/04-generateur-mdp.html" class="hover:text-brand-600 transition">Générateur de mots de passe</a></li>
+          <li><a href="outils/05-compresseur-image.html" class="hover:text-brand-600 transition">Compresseur d'image</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-bold text-slate-900 dark:text-white mb-4 text-sm uppercase tracking-wide">Informations</h4>
+        <ul class="space-y-2.5 text-sm text-slate-500">
+          <li><a href="#apropos" class="hover:text-brand-600 transition">À propos</a></li>
+          <li><a href="#" class="hover:text-brand-600 transition">Contact</a></li>
+          <li><a href="#" class="hover:text-brand-600 transition">Politique de confidentialité</a></li>
+          <li><a href="#" class="hover:text-brand-600 transition">Mentions légales</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-10 pt-6 border-t border-slate-200 dark:border-slate-800 text-center">
+      <p class="text-sm text-slate-500">© 2026 AllInOneTools - Tous droits réservés.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Bouton retour en haut -->
+<button id="backTop" aria-label="Retour en haut"
+  class="fixed bottom-6 right-6 z-50 w-12 h-12 rounded-full bg-brand-600 hover:bg-brand-700 text-white shadow-xl shadow-brand-600/30 opacity-0 pointer-events-none transition-all duration-300">
+  <i class="fa-solid fa-arrow-up"></i>
+</button>
+
+<script>
+/* =========================================================================
+   1. DONNÉES DES OUTILS  (ajoutez simplement des objets pour aller à 100)
+   ========================================================================= */
+const TOOLS = [
+  {
+    id: 1,
+    title: "Compteur de mots",
+    desc: "Comptez instantanément les mots, caractères, phrases et paragraphes de votre texte.",
+    url: "outils/01-compteur-mots.html",
+    cat: "texte",
+    icon: "fa-solid fa-font",
+    color: "from-rose-500 to-pink-600",
+    keywords: "texte mots caractères longueur rédaction seo compter"
+  },
+  {
+    id: 2,
+    title: "Convertisseur WebP en PNG",
+    desc: "Transformez vos images WebP en PNG haute qualité, directement dans le navigateur.",
+    url: "outils/02-convertisseur-webp.html",
+    cat: "images",
+    icon: "fa-solid fa-image",
+    color: "from-sky-500 to-blue-600",
+    keywords: "webp png image convertir conversion photo format"
+  },
+  {
+    id: 3,
+    title: "Formateur JSON",
+    desc: "Indentez, validez et minifiez vos données JSON en un clic avec détection d'erreurs.",
+    url: "outils/03-formateur-json.html",
+    cat: "dev",
+    icon: "fa-solid fa-code",
+    color: "from-amber-500 to-orange-600",
+    keywords: "json beautifier formater valider api développeur code minify"
+  },
+  {
+    id: 4,
+    title: "Générateur de mots de passe",
+    desc: "Créez des mots de passe robustes et aléatoires avec options de longueur et symboles.",
+    url: "outils/04-generateur-mdp.html",
+    cat: "texte",
+    icon: "fa-solid fa-key",
+    color: "from-emerald-500 to-teal-600",
+    keywords: "mot de passe password sécurité aléatoire générer fort sécurisé"
+  },
+  {
+    id: 5,
+    title: "Compresseur d'image",
+    desc: "Réduisez le poids de vos JPG, PNG et WebP sans perte de qualité visible.",
+    url: "outils/05-compresseur-image.html",
+    cat: "images",
+    icon: "fa-solid fa-compress",
+    color: "from-indigo-500 to-violet-600",
+    keywords: "compresser image poids optimiser jpg png réduire taille photo"
+  },
+  {
+    id: 6,
+    title: "Calculatrice de pourcentage",
+    desc: "Calculez pourcentages, remises, augmentations et variations en quelques secondes.",
+    url: "outils/06-calcul-pourcentage.html",
+    cat: "calc",
+    icon: "fa-solid fa-percent",
+    color: "from-cyan-500 to-teal-600",
+    keywords: "pourcentage remise calcul math augmentation variation promo"
+  }
+];
+
+const CATEGORIES = [
+  { id: "all",    label: "Tous",           icon: "fa-solid fa-grip" },
+  { id: "texte",  label: "Texte",          icon: "fa-solid fa-align-left" },
+  { id: "dev",    label: "Développeur",    icon: "fa-solid fa-terminal" },
+  { id: "images", label: "Images",         icon: "fa-solid fa-images" },
+  { id: "calc",   label: "Calculatrices",  icon: "fa-solid fa-calculator" }
+];
+
+/* =========================================================================
+   2. ÉTAT + SÉLECTEURS
+   ========================================================================= */
+const grid        = document.getElementById('toolsGrid');
+const filterBar   = document.getElementById('filterBar');
+const searchInput = document.getElementById('searchInput');
+const clearBtn    = document.getElementById('clearSearch');
+const emptyState  = document.getElementById('emptyState');
+const resultCount = document.getElementById('resultCount');
+
+let activeCat   = 'all';
+let activeQuery = '';
+
+/* =========================================================================
+   3. RENDU DES BOUTONS DE CATÉGORIES
+   ========================================================================= */
+function renderFilters() {
+  filterBar.innerHTML = CATEGORIES.map(c => {
+    const count = c.id === 'all' ? TOOLS.length : TOOLS.filter(t => t.cat === c.id).length;
+    return `
+      <button data-cat="${c.id}" type="button"
+        class="filter-btn inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-sm font-semibold border transition-all duration-200 active:scale-95">
+        <i class="${c.icon} text-xs"></i>${c.label}
+        <span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-black/5 dark:bg-white/10">${count}</span>
+      </button>`;
+  }).join('');
+
+  filterBar.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => { activeCat = btn.dataset.cat; paintFilters(); render(); });
+  });
+  paintFilters();
+}
+
+function paintFilters() {
+  filterBar.querySelectorAll('.filter-btn').forEach(btn => {
+    const on = btn.dataset.cat === activeCat;
+    btn.className = 'filter-btn inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-sm font-semibold border transition-all duration-200 active:scale-95 ' +
+      (on
+        ? 'bg-brand-600 border-brand-600 text-white shadow-lg shadow-brand-600/25'
+        : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-brand-500 hover:text-brand-600 dark:hover:text-brand-400');
+  });
+}
+
+/* =========================================================================
+   4. RENDU DE LA GRILLE (recherche + filtre)
+   ========================================================================= */
+function highlight(text, q) {
+  if (!q) return text;
+  const safe = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return text.replace(new RegExp('(' + safe + ')', 'gi'), '<mark>$1</mark>');
+}
+
+function normalize(str) {
+  return str.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+}
+
+function render() {
+  const q = normalize(activeQuery.trim());
+
+  const list = TOOLS.filter(t => {
+    const matchCat = activeCat === 'all' || t.cat === activeCat;
+    const haystack = normalize(t.title + ' ' + t.desc + ' ' + t.keywords + ' ' + t.cat);
+    const matchQuery = !q || haystack.includes(q);
+    return matchCat && matchQuery;
+  });
+
+  grid.innerHTML = list.map((t, i) => {
+    const catLabel = (CATEGORIES.find(c => c.id === t.cat) || {}).label || '';
+    return `
+      <a href="${t.url}" class="group relative flex flex-col p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-2xl hover:shadow-slate-900/10 hover:-translate-y-1 hover:border-brand-400 dark:hover:border-brand-500/50 transition-all duration-300 animate-fadeUp" style="animation-delay:${i * 45}ms">
+        <div class="flex items-start justify-between mb-4">
+          <span class="grid place-items-center w-12 h-12 rounded-xl bg-gradient-to-br ${t.color} text-white text-lg shadow-lg group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300">
+            <i class="${t.icon}"></i>
+          </span>
+          <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">${catLabel}</span>
+        </div>
+        <h3 class="font-bold text-lg text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">${highlight(t.title, activeQuery.trim())}</h3>
+        <p class="mt-2 text-sm text-slate-500 dark:text-slate-400 leading-relaxed flex-1">${t.desc}</p>
+        <span class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brand-600 dark:text-brand-400">
+          Ouvrir l'outil
+          <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1.5 transition-transform"></i>
+        </span>
+      </a>`;
+  }).join('');
+
+  emptyState.classList.toggle('hidden', list.length !== 0);
+  resultCount.textContent = list.length === 0
+    ? 'Aucun résultat'
+    : `${list.length} outil${list.length > 1 ? 's' : ''} ${activeQuery || activeCat !== 'all' ? 'trouvé' + (list.length > 1 ? 's' : '') : 'disponible' + (list.length > 1 ? 's' : '')}`;
+}
+
+/* =========================================================================
+   5. RECHERCHE TEMPS RÉEL
+   ========================================================================= */
+searchInput.addEventListener('input', e => {
+  activeQuery = e.target.value;
+  clearBtn.classList.toggle('hidden', activeQuery.length === 0);
+  render();
+});
+
+clearBtn.addEventListener('click', () => {
+  searchInput.value = '';
+  activeQuery = '';
+  clearBtn.classList.add('hidden');
+  searchInput.focus();
+  render();
+});
+
+document.querySelectorAll('.suggestion').forEach(btn => {
+  btn.addEventListener('click', () => {
+    searchInput.value = btn.textContent.trim();
+    activeQuery = searchInput.value;
+    activeCat = 'all';
+    clearBtn.classList.remove('hidden');
+    paintFilters();
+    render();
+    document.getElementById('outils').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+
+document.getElementById('resetFilters').addEventListener('click', () => {
+  searchInput.value = '';
+  activeQuery = '';
+  activeCat = 'all';
+  clearBtn.classList.add('hidden');
+  paintFilters();
+  render();
+});
+
+/* Raccourci clavier "/" pour focus la recherche, "Échap" pour effacer */
+document.addEventListener('keydown', e => {
+  if (e.key === '/' && document.activeElement !== searchInput) {
+    e.preventDefault();
+    searchInput.focus();
+    searchInput.select();
+  }
+  if (e.key === 'Escape' && document.activeElement === searchInput) {
+    searchInput.value = '';
+    activeQuery = '';
+    clearBtn.classList.add('hidden');
+    searchInput.blur();
+    render();
+  }
+});
+
+/* =========================================================================
+   6. MODE SOMBRE / MODE CLAIR
+   ========================================================================= */
+const themeToggle = document.getElementById('themeToggle');
+const themeLabel  = document.getElementById('themeLabel');
+
+function syncThemeLabel() {
+  const isDark = document.documentElement.classList.contains('dark');
+  themeLabel.textContent = isDark ? 'Mode Clair' : 'Mode Sombre';
+  themeToggle.setAttribute('aria-pressed', isDark);
+}
+
+themeToggle.addEventListener('click', () => {
+  const isDark = document.documentElement.classList.toggle('dark');
+  localStorage.setItem('aiot-theme', isDark ? 'dark' : 'light');
+  syncThemeLabel();
+});
+
+/* =========================================================================
+   7. RETOUR EN HAUT + COMPTEUR ANIMÉ
+   ========================================================================= */
+const backTop = document.getElementById('backTop');
+window.addEventListener('scroll', () => {
+  const show = window.scrollY > 500;
+  backTop.classList.toggle('opacity-0', !show);
+  backTop.classList.toggle('pointer-events-none', !show);
+});
+backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+(function animateCounter() {
+  const el = document.getElementById('counterTotal');
+  const target = 100 - TOOLS.length;
+  let started = false;
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && !started) {
+        started = true;
+        let n = 0;
+        const step = () => {
+          n += Math.ceil(target / 30);
+          if (n >= target) { el.textContent = target; return; }
+          el.textContent = n;
+          requestAnimationFrame(step);
+        };
+        step();
+      }
+    });
+  }, { threshold: 0.4 });
+  io.observe(el);
+})();
+
+/* =========================================================================
+   8. INITIALISATION
+   ========================================================================= */
+renderFilters();
+render();
+syncThemeLabel();
+</script>
+</body>
+</html>
